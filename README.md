@@ -42,6 +42,8 @@ Additional shared modules:
 | [private-endpoint](./core/private-endpoint/) | Private Link connection and optional existing DNS zone association |
 | [point-to-site-vpn](./core/point-to-site-vpn/) | Entra-authenticated OpenVPN gateway and GatewaySubnet for an existing hub VNet |
 | [linux-vm](./core/linux-vm/) | Linux VM with SSH-key authentication and an existing subnet |
+| [aks](./core/aks/) | Entra-authenticated AKS on an existing subnet, with private or restricted public API access |
+| [ai-foundry](./core/ai-foundry/) | Private Microsoft Foundry account, project, and model deployments |
 
 New modules require Terraform >= 1.6 and AzureRM 4.x. Mock-provider tests require
 Terraform >= 1.7. Existing workload modules remain unchanged.
