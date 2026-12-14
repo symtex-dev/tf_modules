@@ -2,7 +2,7 @@
 
 Creates Azure RBAC assignments using stable map keys, including when scopes and
 principal IDs are outputs of other modules. Requires Terraform >= 1.6 and AzureRM
-4.x; configure the provider in the caller.
+4.x or 5.x; configure the provider in the caller.
 
 ```hcl
 module "roles" {

@@ -372,7 +372,7 @@ run "reject_empty_role_scope" {
 }
 
 run "private_dns_links" {
-  command = plan
+  command = apply
 
   module {
     source = "../private-dns-zone"
@@ -391,7 +391,7 @@ run "private_dns_links" {
     condition = (
       length(azurerm_private_dns_zone_virtual_network_link.this) == 1 &&
       !azurerm_private_dns_zone_virtual_network_link.this["spoke"].registration_enabled &&
-      azurerm_private_dns_zone_virtual_network_link.this["spoke"].private_dns_zone_name == "privatelink.blob.core.windows.net" &&
+      azurerm_private_dns_zone_virtual_network_link.this["spoke"].private_dns_zone_id == output.id &&
       azurerm_private_dns_zone_virtual_network_link.this["spoke"].tags["environment"] == "test"
     )
     error_message = "VNet links must target the zone with auto-registration disabled and tags propagated."

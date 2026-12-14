@@ -1,7 +1,7 @@
 # Storage account
 
 Creates a Standard StorageV2 account in an existing resource group. Requires
-Terraform >= 1.6 and AzureRM 4.x; configure the provider in the caller.
+Terraform >= 1.6 and AzureRM 4.x or 5.x; configure the provider in the caller.
 
 ```hcl
 module "storage" {

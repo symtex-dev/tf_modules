@@ -59,7 +59,9 @@ Outputs include `resource_group`, `identity`, `workspace_id`,
 `storage`, `role_assignment_ids`, and nullable `storage_private_endpoint`.
 There is no backend or provider configuration inside the module.
 
-Requires Terraform >= 1.6 and AzureRM 4.x. Tests require Terraform >= 1.7:
+Requires Terraform >= 1.6 and AzureRM 5.x (including ID-based private DNS VNet
+links). Upgrade root provider constraints and run `terraform init -upgrade`
+before planning. Tests require Terraform >= 1.7:
 
 ```sh
 terraform init -backend=false

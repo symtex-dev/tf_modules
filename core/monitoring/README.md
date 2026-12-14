@@ -3,7 +3,7 @@
 Creates a PerGB2018 Log Analytics workspace and workspace-backed Application
 Insights in an existing resource group. This shared building block is independent
 of the existing website-specific observability module.
-Requires Terraform >= 1.6 and AzureRM 4.x; configure the provider in the caller.
+Requires Terraform >= 1.6 and AzureRM 4.x or 5.x; configure the provider in the caller.
 
 ```hcl
 module "monitoring" {

@@ -1,7 +1,7 @@
 # Private DNS zone
 
 Creates a private DNS zone and optional VNet links, distinct from the existing
-public DNS module. Requires Terraform >= 1.6 and AzureRM 4.x; configure the provider
+public DNS module. Requires Terraform >= 1.6 and AzureRM 5.x; configure the provider
 in the caller.
 
 ```hcl
@@ -27,3 +27,16 @@ Use the zone name appropriate to the target service and cloud. Reuse an existing
 zone instead of linking multiple zones with the same namespace to one VNet.
 Custom/on-premises DNS clients may require forwarding through Azure DNS Private
 Resolver or a DNS forwarder; VNet peering alone does not configure DNS forwarding.
+
+Use the [DNS records module](../dns-records/) to add one or multiple record sets
+to this zone by passing `zone = { id = module.blob_dns.id, type = "private" }`.
+Avoid manually owning records already managed by private endpoint zone groups.
+
+## AzureRM 5 migration
+
+VNet links now use `private_dns_zone_id` instead of `private_dns_zone_name` and
+`resource_group_name`. The module inputs and resource addresses are unchanged.
+Upgrade the calling root's AzureRM constraint to 5.x and run
+`terraform init -upgrade`, then inspect the plan before applying. Review the
+provider's 5.x upgrade guide for other modules in that root. The composed
+foundation module also requires 5.x; unrelated modules are not all migrated.

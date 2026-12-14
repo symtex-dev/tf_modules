@@ -1,7 +1,7 @@
 # Private endpoint
 
 Creates a Private Link endpoint for an existing Azure resource and optionally
-associates existing private DNS zones. Requires Terraform >= 1.6 and AzureRM 4.x;
+associates existing private DNS zones. Requires Terraform >= 1.6 and AzureRM 4.x or 5.x;
 configure the provider in the caller.
 
 ```hcl

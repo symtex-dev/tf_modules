@@ -39,13 +39,16 @@ Additional shared modules:
 | [storage-account](./core/storage-account/) | Standard StorageV2 with HTTPS, TLS 1.2, and private/Entra-first defaults |
 | [monitoring](./core/monitoring/) | Log Analytics and workspace-backed Application Insights |
 | [private-dns-zone](./core/private-dns-zone/) | Private DNS zone and named VNet links |
+| [dns-records](./core/dns-records/) | One or multiple record sets in existing public or private DNS zones |
 | [private-endpoint](./core/private-endpoint/) | Private Link connection and optional existing DNS zone association |
 | [point-to-site-vpn](./core/point-to-site-vpn/) | Entra-authenticated OpenVPN gateway and GatewaySubnet for an existing hub VNet |
 | [linux-vm](./core/linux-vm/) | Linux VM with SSH-key authentication and an existing subnet |
 | [aks](./core/aks/) | Entra-authenticated AKS on an existing subnet, with private or restricted public API access |
 | [ai-foundry](./core/ai-foundry/) | Private Microsoft Foundry account, project, and model deployments |
 
-New modules require Terraform >= 1.6 and AzureRM 4.x. Mock-provider tests require
+Modules require Terraform >= 1.6; see each module for provider constraints.
+Private DNS zones, DNS records, and foundation require AzureRM 5.x; other
+modules may require 4.x. Mock-provider tests require
 Terraform >= 1.7. Existing workload modules remain unchanged.
 
 ## Local files and cleanup
